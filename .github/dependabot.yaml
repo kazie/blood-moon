@@ -8,6 +8,10 @@ updates:
       prefix: "deps"
     open-pull-requests-limit: 10
     rebase-strategy: "auto"
+    # Also update indirect (transitive) dependencies, not only those the manifest names: the whole lockfile
+    # stays current, security fixes included.
+    allow:
+      - dependency-type: "all"
     groups:
       minor-and-patch:
         patterns:
