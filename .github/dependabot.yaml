@@ -19,6 +19,13 @@ updates:
         update-types:
           - "minor"
           - "patch"
+  # The Nix dev shell's nixpkgs (flake.lock). Merges by itself once the required checks pass.
+  - package-ecosystem: "nix"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "deps"
   - package-ecosystem: "github-actions" # Use github-actions for workflow updates
     directory: "/" # Location of GitHub Actions workflows
     schedule:

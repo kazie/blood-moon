@@ -1,0 +1,28 @@
+name: Nix
+
+# Runs the build pipeline inside the dev shell, so a flake.lock bump that breaks it fails here.
+# It runs on every PR so that devshell can be a required check: a required check that a path filter skips would
+# block the PR forever.
+on:
+  push:
+    branches: [ master ]
+    paths: [ 'flake.nix', 'flake.lock', '.github/workflows/nix.yml' ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  devshell:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Build and test in the dev shell
+        run: nix develop --command uv run --locked build

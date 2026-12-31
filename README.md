@@ -42,6 +42,12 @@ All project dependencies are declared in [pyproject.toml](pyproject.toml).
    MOON_LAMP_NAME=Your Lamp Name
    ```
 
+### With Nix (optional)
+`flake.nix` defines a dev shell with uv and Python. Enter it with `nix develop`, or run `direnv allow` once to load it
+whenever you enter the folder. Then run `uv sync` as above.
+
+The ruff binary that uv installs is a generic Linux build, so on NixOS it needs `programs.nix-ld.enable = true`.
+
 ## Usage
 There are two ways to run Blood Moon:
 
